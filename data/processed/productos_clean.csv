@@ -1,0 +1,14 @@
+producto_id,nombre,categoria,precio
+101,Laptop,Electronica,4500.0
+102,Mouse,Electronica,80.0
+103,Teclado,Electronica,150.0
+104,Monitor,Electronica,1200.0
+105,Silla De Oficina,Oficina,650.0
+106,Escritorio,Oficina,1100.0
+107,Cuaderno,Utiles,25.0
+108,Mochila,Utiles,180.0
+109,Impresora,Electronica,950.0
+110,Auriculares,Electronica,320.0
+110,Auriculares,Electronica,320.0
+111,Tablet,Electronica,-500.0
+112,Celular,Electronica,

@@ -1,0 +1,13 @@
+cliente_id,nombre,ciudad,fecha_registro
+1,Carlos Perez,La Paz,2025-01-15
+2,Ana Lopez,Santa Cruz,2025-01-20
+3,Juan Flores,Cochabamba,2025-02-03
+4,Maria Quispe,La Paz,2025-02-10
+5,Pedro Condori,El Alto,2025-02-15
+6,Lucia Vargas,Santa Cruz,2025-02-20
+7,Diego Mamani,Cochabamba,2025-03-01
+8,Sofia Rojas,La Paz,2025-03-05
+9,Andres Choque,Oruro,2025-03-10
+10,Carla Fernandez,Tarija,2025-03-15
+10,Carla Fernandez,Tarija,2025-03-15
+11,,La Paz,2025-03-20
