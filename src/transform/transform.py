@@ -90,22 +90,31 @@ ventas["cantidad"] = pd.to_numeric(
 # =========================
 
 # Eliminar ventas sin fecha
-ventas = ventas.dropna(subset=["fecha"])
+# ventas = ventas.dropna(subset=["fecha"])
 
 # Eliminar ventas con cantidad inválida
-ventas = ventas[ventas["cantidad"] > 0]
+# ventas = ventas[ventas["cantidad"] > 0]
 
 
 # =========================
 # ENRIQUECER VENTAS
 # =========================
 
+# Crear tabla de referencia para el precio.
+# Se utiliza un único registro por producto
+# para evitar multiplicación de filas durante el merge.
+
+productos_lookup = productos[
+    ["producto_id", "precio"]
+].drop_duplicates(
+    subset=["producto_id"]
+)
+
 ventas = ventas.merge(
-    productos[["producto_id", "precio"]],
+    productos_lookup,
     on="producto_id",
     how="left"
 )
-
 
 # Calcular importe de la venta
 ventas["importe"] = ventas["cantidad"] * ventas["precio"]

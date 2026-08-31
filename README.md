@@ -5,7 +5,7 @@ transformación y validación de datos de una empresa comercial ficticia.
 
 ## Versión
 
-**v1.0.0**
+**v1.1.0**
 
 ## Objetivo
 
@@ -13,9 +13,9 @@ Desarrollar un pipeline de Data Engineering capaz de procesar
 información de clientes, productos y ventas provenientes de
 archivos CSV.
 
-El proyecto busca simular un escenario básico de integración
-y procesamiento de datos, aplicando buenas prácticas de
-extracción, transformación y validación.
+El proyecto simula un escenario de integración y procesamiento
+de datos, aplicando procesos de extracción, transformación,
+validación y control de calidad.
 
 ## Arquitectura
 
@@ -29,16 +29,21 @@ Extract
 Transform
  │
  ▼
-Validate
+Data Quality
  │
- ▼
-Processed Data
+ ├───────────────┐
+ ▼               ▼
+Valid           Invalid
+ │               │
+ ▼               ▼
+Processed     Quarantine
 ```
 
 ## Tecnologías
 
 - Python
 - Pandas
+- Pytest
 - SQL
 - SQL Server
 - Git
@@ -67,18 +72,64 @@ Procesos implementados:
 - Normalización de ciudades.
 - Conversión de fechas.
 - Conversión de valores numéricos.
-- Validación básica de cantidades.
 - Cálculo del importe de las ventas.
 - Integración de información de productos con las ventas.
+- Prevención de multiplicación de registros durante los procesos de integración.
 
-### Validate
+### Data Quality
 
-Se realizan validaciones básicas de calidad de datos:
+La versión `v1.1.0` incorpora controles avanzados de calidad de datos.
 
-- Detección de registros duplicados.
+Validaciones implementadas:
+
+- Detección de IDs duplicados.
 - Detección de valores nulos.
-- Validación de cantidades.
 - Validación de precios.
+- Validación de cantidades.
+- Detección de fechas inválidas.
+- Integridad referencial entre clientes y ventas.
+- Integridad referencial entre productos y ventas.
+- Identificación de registros rechazados.
+
+Los registros que no cumplen las reglas de calidad son enviados
+a una zona de cuarentena para su posterior análisis.
+
+## Quarantine
+
+Los registros rechazados se almacenan en:
+
+```text
+data/quarantine/
+```
+
+Archivos generados:
+
+- `clientes_rejected.csv`
+- `productos_rejected.csv`
+- `ventas_rejected.csv`
+
+Esto permite conservar los registros problemáticos sin eliminarlos
+de forma definitiva.
+
+## Pruebas automáticas
+
+El proyecto utiliza **Pytest** para comprobar el comportamiento
+del proceso de Data Quality.
+
+Las pruebas verifican, entre otros aspectos, que los registros
+rechazados sean identificados correctamente.
+
+Ejecutar las pruebas:
+
+```bash
+pytest
+```
+
+Resultado esperado:
+
+```text
+4 passed
+```
 
 ## Estructura del proyecto
 
@@ -91,10 +142,15 @@ DataMarket-ETL/
 │   │   ├── productos.csv
 │   │   └── ventas.csv
 │   │
-│   └── processed/
-│       ├── clientes_clean.csv
-│       ├── productos_clean.csv
-│       └── ventas_clean.csv
+│   ├── processed/
+│   │   ├── clientes_clean.csv
+│   │   ├── productos_clean.csv
+│   │   └── ventas_clean.csv
+│   │
+│   └── quarantine/
+│       ├── clientes_rejected.csv
+│       ├── productos_rejected.csv
+│       └── ventas_rejected.csv
 │
 ├── src/
 │   ├── extract/
@@ -108,6 +164,8 @@ DataMarket-ETL/
 │
 ├── sql/
 ├── tests/
+│   └── test_data_quality.py
+│
 ├── logs/
 │
 ├── .gitignore
@@ -149,42 +207,60 @@ python src/extract/extract.py
 python src/transform/transform.py
 ```
 
-### 6. Ejecutar Validate
+### 6. Ejecutar Data Quality
 
 ```bash
 python src/validate/validate.py
 ```
 
+### 7. Ejecutar pruebas
+
+```bash
+pytest
+```
+
 ## Datos
 
 Los datos utilizados en este proyecto son ficticios y fueron
-creados exclusivamente con fines educativos y de demostración.
+creados exclusivamente con fines de demostración.
 
-El directorio `data/raw/` contiene los datos originales.
+Los archivos de `data/raw/` contienen datos originales,
+incluyendo errores de calidad introducidos intencionalmente
+para probar el sistema de validación.
 
-El directorio `data/processed/` contiene los datos generados
-después del proceso de transformación.
+Los archivos de `data/processed/` contienen los datos resultantes
+del proceso de transformación.
+
+Los registros que no cumplen las reglas de calidad son almacenados
+en `data/quarantine/`.
 
 ## SQL Server
 
-SQL Server se encuentra configurado como parte del entorno
-de desarrollo del proyecto.
+SQL Server forma parte del entorno tecnológico del proyecto.
 
-La integración del pipeline con SQL Server será implementada
-en una versión posterior.
+La carga de datos hacia SQL Server será implementada en una
+versión posterior del pipeline.
+
+## Evolución del proyecto
+
+| Versión | Funcionalidad |
+|---|---|
+| **v1.0.0** | Extract + Transform + Validate básico |
+| **v1.1.0** | Data Quality + Quarantine + Tests |
+| **v2.0.0** | Carga de datos a SQL Server |
 
 ## Próximas versiones
 
-- [ ] Validaciones avanzadas de calidad de datos.
-- [ ] Integridad referencial.
 - [ ] Sistema de logging.
-- [ ] Reporte de registros rechazados.
 - [ ] Carga de datos a SQL Server.
+- [ ] Tablas de staging.
+- [ ] Tablas dimensionales.
 - [ ] Data Warehouse.
 - [ ] Data Mart.
 - [ ] Pentaho Data Integration.
 - [ ] Power BI.
 - [ ] Automatización del pipeline.
+
 
 ## Autor
 
