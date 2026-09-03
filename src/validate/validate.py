@@ -8,12 +8,17 @@ from pathlib import Path
 
 PROCESSED_PATH = Path("data/processed")
 QUARANTINE_PATH = Path("data/quarantine")
+VALIDATED_PATH = Path("data/validated")
 
 QUARANTINE_PATH.mkdir(
     parents=True,
     exist_ok=True
 )
 
+VALIDATED_PATH.mkdir(
+    parents=True,
+    exist_ok=True
+)
 
 # =========================
 # CARGAR DATOS
@@ -256,6 +261,25 @@ productos_rejected.to_csv(
 
 ventas_rejected.to_csv(
     QUARANTINE_PATH / "ventas_rejected.csv",
+    index=False
+)
+
+# =========================
+# GUARDAR REGISTROS VÁLIDOS
+# =========================
+
+clientes_valid.to_csv(
+    VALIDATED_PATH / "clientes_valid.csv",
+    index=False
+)
+
+productos_valid.to_csv(
+    VALIDATED_PATH / "productos_valid.csv",
+    index=False
+)
+
+ventas_valid.to_csv(
+    VALIDATED_PATH / "ventas_valid.csv",
     index=False
 )
 
