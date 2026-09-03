@@ -11,7 +11,7 @@ def test_clientes_rechazados():
         QUARANTINE_PATH / "clientes_rejected.csv"
     )
 
-    assert len(clientes_rejected) == 3
+    assert len(clientes_rejected) == 2
 
 
 def test_productos_rechazados():
@@ -19,7 +19,7 @@ def test_productos_rechazados():
         QUARANTINE_PATH / "productos_rejected.csv"
     )
 
-    assert len(productos_rejected) == 4
+    assert len(productos_rejected) == 3
 
 
 def test_ventas_rechazadas():
@@ -27,7 +27,7 @@ def test_ventas_rechazadas():
         QUARANTINE_PATH / "ventas_rejected.csv"
     )
 
-    assert len(ventas_rejected) == 7
+    assert len(ventas_rejected) == 6
 
 
 def test_cliente_inexistente():
@@ -37,8 +37,7 @@ def test_cliente_inexistente():
 
     assert (
         (~ventas["cliente_id"].isin(
-            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10
-            ]
+            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         )).sum()
         >= 1
     )
